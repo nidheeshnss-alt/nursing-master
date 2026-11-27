@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e">
+<meta name="application-name" content="Nursing Master">
+<title>🩺 Nursing Master Pro - Kerala PSC AP</title>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=PorMEihDXUpokg4IkjHyId6_nbIkFtB0TDoQHQKipZGqGSmMf_D551gybZCTIvs9bcswHbiLW4RVlfBpNPeHVqSm2l9tBb0SvLZKS5IEGdWXLc7fBYPKOObzgkwkUQWlfiNo3otN6R8Skh8qnQUKE8RNcDcq6qeBKUXRNqTK7Oe3KxO7BfGft5BAJANi4lcub6qVdldPyGjZTCx4-7b6KyS3LW7834EWeFZJgYj6xhmtVh3JyZVPJJtM7NrOeX2yx9giTFfiG0uf4K29A_r2bygGwdB4wQrZOISxtge7K303yGisypr_bXHUYdmsmJ8mQDBoL8Eu2wx2hE9X05E0XIXETOJ5LOHmBrEwLUIrN_A" charset="UTF-8"></script><style>
+:root {
+  --bg: #f1f5f9; --card: #ffffff; --card-alt: #f8fafc; --txt: #1e293b; --sub: #64748b;
+  --acc: #0f766e; --gold: #0f172a; --ok: #059669; --err: #e11d48; --brd: #e2e8f0;
+  --pill-bg: #f0fdfa; --pill-txt: #0f766e;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Roboto", "Noto Sans Malayalam", sans-serif;
+  background: var(--bg); color: var(--txt);
+  padding-top: env(safe-area-inset-top, 8px);
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 12px));
+}
+header {
+  position: sticky; top: 0; z-index: 50; background: var(--card);
+  padding: 12px 14px; border-bottom: 1px solid var(--brd);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+header h1 { margin: 0; font-size: 15px; color: var(--gold); white-space: nowrap; cursor: pointer; }
+.hdr-right { display: flex; align-items: center; gap: 6px; }
+.badge { background: var(--pill-bg); color: var(--pill-txt); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.theme-sel { width: auto; padding: 5px 8px; font-size: 11px; margin: 0; border-radius: 6px; background: var(--card-alt); color: var(--txt); border: 1px solid var(--brd); font-weight: 600; }
+.container { padding: 12px 14px; max-width: 680px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--brd); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--card); border: 1px solid var(--brd); border-radius: 12px; padding: 12px; text-align: center; color: var(--sub); font-weight: 700; font-size: 12px; }
+.stat b { display: block; font-size: 24px; margin-bottom: 2px; }
+.menu-tile {
+  background: var(--card-alt); border: 1px solid var(--brd); border-radius: 12px;
+  padding: 10px 6px; text-align: center; color: var(--txt); font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.menu-tile span { display: block; font-size: 20px; margin-bottom: 4px; }
+.btn {
+  display: inline-block; width: 100%; padding: 11px; border-radius: 10px;
+  border: none; font-size: 14px; font-weight: 700; color: #fff; background: #0f766e;
+  cursor: pointer; text-align: center; margin-top: 6px;
+}
+.opt-btn {
+  display: block; width: 100%; text-align: left; padding: 13px; margin: 6px 0;
+  border-radius: 10px; border: 1px solid var(--brd); background: var(--card-alt); color: var(--txt); font-size: 15px; font-weight: 600; cursor: pointer;
+}
+input, select, textarea {
+  width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--brd);
+  background: var(--card-alt); color: var(--txt); font-size: 14px; margin: 4px 0 8px 0;
+}
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--card); border-top: 1px solid var(--brd);
+  display: flex; overflow-x: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 8px)) 4px;
+}
+.tab { flex: 0 0 auto; min-width: 66px; text-align: center; padding: 6px 4px; color: var(--sub); font-size: 10px; font-weight: 700; border-radius: 8px; cursor: pointer; }
+.tab.active { background: var(--pill-bg); color: var(--pill-txt); }
+.tab span { display: block; font-size: 16px; }
+.pill { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: var(--pill-bg); color: var(--pill-txt); margin-bottom: 6px; }
+.en-box { background: var(--card-alt); color: var(--txt); border-left: 3px solid var(--acc); padding: 12px; border-radius: 8px; margin: 8px 0; white-space: pre-wrap; font-size: 14px; line-height: 1.5; }
+.ml-box { background: var(--card-alt); color: var(--txt); border-left: 3px solid #9333ea; padding: 12px; border-radius: 8px; margin: 8px 0; white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+.kp-box { background: var(--card-alt); color: var(--txt); border-left: 3px solid #f59e0b; padding: 12px; border-radius: 8px; margin: 8px 0; font-weight: 600; font-size: 13px; white-space: pre-wrap; }
+.prog-bg { width: 100%; height: 8px; background: var(--brd); border-radius: 6px; overflow: hidden; margin: 6px 0; }
+.prog-fill { height: 100%; background: var(--ok); }
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="nav('dash')">🩺 Nursing Master Pro</h1>
+  <div class="hdr-right">
+    <select class="theme-sel" id="themeSel" onchange="applyTheme(this.value)">
+      <option value="clean">🌿 Clean</option>
+      <option value="warm">📜 Paper</option>
+      <option value="slate">🌙 Dark</option>
+    </select>
+    <span class="badge" id="syncBadge" style="cursor:pointer" onclick="showLocalStatus()">📱 Saved</span>
+  </div>
+</header>
+
+<div class="container" id="appView"></div>
+
+<nav class="tabbar" id="bottomNav">
+  <div class="tab active" data-t="dash" onclick="nav('dash')"><span>📊</span>Home</div>
+  <div class="tab" data-t="due" onclick="nav('due')"><span>📅</span>Due Today</div>
+  <div class="tab" data-t="gemini_mcq" onclick="nav('gemini_mcq')"><span>🧠</span>Auto MCQ</div>
+  <div class="tab" data-t="weak" onclick="nav('weak')"><span>⚠️</span>Weak Area</div>
+  <div class="tab" data-t="ocr" onclick="nav('ocr')"><span>📄</span>OCR / PDF</div>
+  <div class="tab" data-t="notes" onclick="nav('notes')"><span>📖</span>Notes</div>
+  <div class="tab" data-t="quiz" onclick="nav('quiz')"><span>🎯</span>Smart CBT</div>
+  <div class="tab" data-t="mock" onclick="nav('mock')"><span>⏱️</span>Mock Test</div>
+  <div class="tab" data-t="qbank" onclick="nav('qbank')"><span>🔍</span>Q-Search</div>
+  <div class="tab" data-t="flash" onclick="nav('flash')"><span>🧠</span>Flashcard</div>
+  <div class="tab" data-t="addq" onclick="nav('addq')"><span>➕</span>Add PYQ</div>
+  <div class="tab" data-t="hist" onclick="nav('hist')"><span>📈</span>History</div>
+  <div class="tab" data-t="backup" onclick="nav('backup')"><span>💾</span>Backup</div>
+</nav>
+
+<script>
+const STORAGE_KEY = 'NURSING_AP_KPSC_DB';
+const KEY_STORAGE = 'NURSING_GEMINI_API_KEY';
+const THEME_STORAGE = 'NURSING_THEME';
+const INITIAL_DATA = {"modules": ["M1: Foundations of Nursing (10M)", "M1A: Biological Sciences - Anatomy, Physiology & Microbiology (5M)", "M2: Medical-Surgical Nursing (15M)", "M3: Nursing Education (10M)", "M4: Obstetrics & Gynecological Nursing (10M)", "M5: Child Health Nursing (10M)", "M6: Mental Health Nursing (10M)", "M7: Community Health Nursing (10M)", "M8: Management of Nursing Service & Education (10M)", "M9: Nursing Research, Statistics & Welfare (5M)", "M10: Psychology & Sociology (5M)"], "questions": [], "notes": []};
+
+const THEMES = {
+  clean: {'--bg':'#f1f5f9','--card':'#ffffff','--card-alt':'#f8fafc','--txt':'#1e293b','--sub':'#64748b','--acc':'#0f766e','--gold':'#0f172a','--brd':'#e2e8f0','--pill-bg':'#f0fdfa','--pill-txt':'#0f766e'},
+  warm:  {'--bg':'#f5f2eb','--card':'#ffffff','--card-alt':'#faf8f5','--txt':'#292524','--sub':'#57534e','--acc':'#0f766e','--gold':'#1c1917','--brd':'#e5e0d8','--pill-bg':'#f5efe6','--pill-txt':'#9a3412'},
+  slate: {'--bg':'#0f172a','--card':'#1e293b','--card-alt':'#0f172a','--txt':'#f1f5f9','--sub':'#94a3b8','--acc':'#2dd4bf','--gold':'#f8fafc','--brd':'#334155','--pill-bg':'#134e4a','--pill-txt':'#5eead4'}
+};
+
+function applyTheme(name) {
+  const t = THEMES[name] || THEMES.clean;
+  Object.keys(t).forEach(k => document.documentElement.style.setProperty(k, t[k]));
+  try { localStorage.setItem(THEME_STORAGE, name); } catch(e) {}
+}
+const savedTheme = localStorage.getItem(THEME_STORAGE) || 'clean';
+document.getElementById('themeSel').value = THEMES[savedTheme] ? savedTheme : 'clean';
+applyTheme(document.getElementById('themeSel').value);
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function cleanBulletText(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/^[ \t\u200b]*(?:[•*\-]\s*)?bullet[ \t]*[:\-.]?[ \t]*\r?\n[ \t]*/gim, '• ')
+    .replace(/^[ \t\u200b]*(?:[•*\-]\s*)?bullet(?:[ \t]*[:\-][ \t]*|[ \t]+)/gim, '• ');
+}
+
+function autoCleanPaste(el) {
+  setTimeout(() => {
+    const cleaned = cleanBulletText(el.value);
+    if (cleaned !== el.value) el.value = cleaned;
+  }, 10);
+}
+
+let DB;
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && Array.isArray(saved.questions) && Array.isArray(saved.notes)) {
+    DB = saved;
+    DB.modules = INITIAL_DATA.modules;
+  } else {
+    DB = JSON.parse(JSON.stringify(INITIAL_DATA));
+  }
+} catch(e) {
+  DB = JSON.parse(JSON.stringify(INITIAL_DATA));
+}
+if (!DB.history) DB.history = [];
+
+const todayStr = new Date().toISOString().slice(0, 10);
+let curTab = 'dash';
+let quizList = [];
+let qIdx = 0;
+let quizBanner = '🎯 Smart CBT Practice';
+let onlyVerified = false;
+let fcIdx = 0;
+let fcRevealed = false;
+let noteLang = 'both';
+let noteCat = 'ALL';
+let noteSearch = '';
+let noteSelectMode = false;
+let selectedNoteIds = new Set();
+let pendingDeleteNoteId = null;
+let pendingBulkDelete = false;
+let noteStatusMsg = '';
+let qbSearch = '';
+let mockTimer = null;
+let mockSecLeft = 0;
+let mockScore = 0;
+let mockAnswered = 0;
+let isMockActive = false;
+
+function updateBadge() {
+  const b = document.getElementById('syncBadge');
+  if (b) b.innerText = '📱 ' + DB.questions.length + ' Qs';
+}
+
+function showLocalStatus() {
+  alert('📱 Offline Storage Ready!\n\n📚 Total Questions: ' + DB.questions.length + '\n📖 Total Notes: ' + DB.notes.length + '\n\nTip: Backup tab-il poyi ഇടയ്ക്കിടെ JSON backup download cheythu vekkuka.');
+}
+
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch(e) {}
+  updateBadge();
+}
+saveLocal();
+
+function stopMockTimer() {
+  if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
+  isMockActive = false;
+}
+
+function nav(t) {
+  if (t !== 'quiz') stopMockTimer();
+  if (t !== 'notes') {
+    noteSelectMode = false;
+    selectedNoteIds.clear();
+    pendingDeleteNoteId = null;
+    pendingBulkDelete = false;
+    noteStatusMsg = '';
+  }
+  curTab = t;
+  document.querySelectorAll('.tab').forEach(x => {
+    x.classList.toggle('active', x.dataset.t === t);
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function getDueQuestions() {
+  return DB.questions.filter(q => !q.next_review_date || q.next_review_date <= todayStr || q.box_level === 1);
+}
+
+// Auto-detect Kerala PSC Assistant Professor in Nursing Module
+function detectModule(text) {
+  const t = (text || '').toLowerCase();
+  const M = DB.modules;
+  // M9: Research, Statistics & Welfare
+  if (/research|hypothesis|sampling|p-value|chi-square|anova|validity|reliability|variable|literature review|pilot study|qualitative|quantitative|ethnography|phenomenology|biostatistics|standard deviation|correlation|regression|null hypothesis/.test(t)) return M[9];
+  // M10: Psychology & Sociology
+  if (/psychology|sociology|perception|intelligence|iq|personality|motivation|attitude|socialization|culture|caste|marriage|family system|social stratification|social change|frustration|conflict|ego|freud|maslow|erikson/.test(t)) return M[10];
+  // M8: Management of Nursing Service & Education
+  if (/posdcorb|administration|management|budget|inventory|material management|tqm|quality assurance|nursing audit|gantt|pert|cpm|staffing|scheduling|supervision|leadership|performance appraisal|job description|in-service|inc norms|ward management|delegation|benchmark/.test(t)) return M[8];
+  // M3: Nursing Education
+  if (/curriculum|pedagogy|teaching|lesson plan|bloom|taxonomy|micro teaching|microteaching|evaluation|osce|audio-visual|av aids|guidance|counseling|counselling|educational philosophy|pragmatism|idealism|naturalism|realism|lecture|demonstration|clinical teaching|rotation plan|school of nursing/.test(t)) return M[3];
+  // M4: Obstetrics & Gynecological Nursing
+  if (/obstetric|gynecolog|gynaecolog|pregnancy|antenatal|intranatal|postnatal|puerperium|labour|labor|placenta|amniotic|eclampsia|preeclampsia|pre-eclampsia|pph|postpartum|apgar|lochia|uterus|cervix|pelvis|partograph|mtp act|ectopic|infertility|menopause|menstruation|abortion|caesarean|cesarean|breech|oxytocin|magnesium sulfate|bishop score/.test(t)) return M[4];
+  // M5: Child Health Nursing
+  if (/pediatric|paediatric|neonate|newborn|infant|toddler|child|imnci|immunization|vaccine|bcg|dpt|opv|measles|kwashiorkor|marasmus|congenital|tetralogy|fallot|pyloric stenosis|intussusception|hirschsprung|cleft lip|spina bifida|hydrocephalus|lbw|premature|phototherapy|kernicterus|growth and development|milestone|croup|kawasaki/.test(t)) return M[5];
+  // M6: Mental Health Nursing
+  if (/psychiatric|mental health|schizophrenia|bipolar|mania|depression|ocd|phobia|ptsd|anxiety|delusion|hallucination|defense mechanism|ect|electroconvulsive|lithium|antipsychotic|haloperidol|clozapine|ssri|therapeutic communication|mse|mental status|substance abuse|alcoholism|delirium|dementia|suicide|nmhp|mental healthcare act/.test(t)) return M[6];
+  // M7: Community Health Nursing
+  if (/community health|epidemiology|primary health|phc|chc|sub-centre|subcentre|asha|anganwadi|iceberg|incidence|prevalence|endemic|epidemic|pandemic|quarantine|isolation|vector|malaria|dengue|tuberculosis|dots|ntep|leprosy|nvbdcp|nhm|nrhm|who|unicef|icds|vital statistics|birth rate|imr|mmr|cold chain|waste management|biomedical waste|sanitation|water purification/.test(t)) return M[7];
+  // M2: Medical-Surgical Nursing
+  if (/myocardial|angina|hypertension|heart failure|ecg|copd|asthma|pneumonia|diabetes|dka|thyroid|cushing|addison|renal failure|dialysis|cirrhosis|pancreatitis|peptic ulcer|appendicitis|cholecystitis|stroke|cva|glasgow coma|seizure|epilepsy|parkinson|fracture|arthritis|cancer|oncology|chemotherapy|burn|rule of nine|shock|anaphylaxis|pre-operative|post-operative|perioperative|cataract|glaucoma|otitis|anemia|leukemia|hemophilia|icu|ventilator|abg/.test(t)) return M[2];
+  // M1A: Biological Sciences (Anatomy, Physiology, Microbiology)
+  if (/anatomy|physiology|microbiology|bacteria|virus|fungi|parasite|gram stain|autoclave|sterilization|disinfection|immunity|antibody|antigen|immunoglobulin|cell|mitosis|tissue|nephron|sarcomere|neuron|synapse|cranial nerve|hormone|pituitary|alveoli|cardiac output|homeostasis|coagulation|blood group|rbc|wbc|platelet/.test(t)) return M[1];
+  // Default M1: Foundations of Nursing
+  return M[0];
+}
+
+// ---- Gemini API Helper ----
+const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+const GEMINI_SKIP = /(tts|image|live|embedding|robotics|audio|imagen|veo|aqa|learnlm|gemma|computer-use|native|vision-)/i;
+
+async function discoverGeminiModels(key) {
+  const r = await fetch(GEMINI_BASE + '/models?pageSize=1000', {headers: {'x-goog-api-key': key}});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+  return (j.models || [])
+    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name) && !GEMINI_SKIP.test(m.name))
+    .map(m => m.name.replace(/^models\//, ''));
+}
+
+async function callGeminiParts(key, parts) {
+  const defaults = ['gemini-2.0-flash', 'gemini-1.5-flash'];
+  let models = defaults;
+  try {
+    const disc = await discoverGeminiModels(key);
+    if (disc.length) models = disc.slice(0, 4);
+  } catch (e) {}
+  let lastErr = '';
+  for (const m of models) {
+    try {
+      const r = await fetch(GEMINI_BASE + '/models/' + m + ':generateContent', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
+        body: JSON.stringify({contents: [{parts: parts}], generationConfig: {maxOutputTokens: 8192}})
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) {
+        const p = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+        const txt = p.map(x => x.text || '').join('').trim();
+        if (txt) return {text: txt, model: m};
+      }
+      lastErr = (j.error && j.error.message) || ('HTTP ' + r.status);
+    } catch (e) { lastErr = e.message; }
+  }
+  throw new Error(lastErr || 'Gemini call failed');
+}
+
+// ---- Main Render Router ----
+function render() {
+  const v = document.getElementById('appView');
+  if (curTab === 'dash') renderDash(v);
+  else if (curTab === 'due') startDueQuiz();
+  else if (curTab === 'gemini_mcq') renderGeminiMcq(v);
+  else if (curTab === 'weak') renderWeak(v);
+  else if (curTab === 'ocr') renderOCR(v);
+  else if (curTab === 'notes') renderNotes(v);
+  else if (curTab === 'quiz') renderQuiz(v);
+  else if (curTab === 'mock') renderMockSetup(v);
+  else if (curTab === 'qbank') renderQBank(v);
+  else if (curTab === 'flash') renderFlash(v);
+  else if (curTab === 'hist') renderHist(v);
+  else if (curTab === 'addq') renderAddQ(v);
+  else if (curTab === 'backup') renderBackup(v);
+}
+
+// 1. DASHBOARD
+function renderDash(v) {
+  const dueCnt = getDueQuestions().length;
+  const verCnt = DB.questions.filter(q => q.verified_key === 1).length;
+  const modRows = DB.modules.map(m => {
+    const qs = DB.questions.filter(q => q.category === m);
+    const mast = qs.filter(q => (q.box_level || 1) >= 2).length;
+    const pct = qs.length ? Math.round((mast / qs.length) * 100) : 0;
+    return `
+      <div class="card" style="padding:10px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b style="font-size:12px">${esc(m)} (${mast}/${qs.length})</b>
+          <button class="btn" style="width:auto;padding:6px 12px;margin:0;font-size:12px;flex:0 0 auto" data-m="${esc(m)}" onclick="practiceCat(this.dataset.m)">🎯 Practice</button>
+        </div>
+        <div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+
+  v.innerHTML = `
+    <div class="card" style="padding:10px 14px;background:var(--pill-bg);border-color:var(--acc)">
+      <b style="color:var(--pill-txt);font-size:13px">🩺 Kerala PSC — Assistant Professor in Nursing (100 Marks)</b>
+    </div>
+
+    <div class="grid2">
+      <div class="stat"><b style="color:#0f766e">${DB.questions.length}</b>📚 Total Questions</div>
+      <div class="stat"><b style="color:#e11d48">${dueCnt}</b>📅 Due Today</div>
+      <div class="stat"><b style="color:#059669">${verCnt}/${DB.questions.length}</b>✅ Key Verified</div>
+      <div class="stat"><b style="color:#7c3aed">${DB.notes.length}</b>📖 Study Notes</div>
+    </div>
+
+    <div class="card">
+      <b style="color:var(--gold);display:block;margin-bottom:8px">🧭 Study Tools</b>
+      <div class="grid3">
+        <div class="menu-tile" onclick="nav('due')"><span>📅</span>Due Today</div>
+        <div class="menu-tile" onclick="nav('gemini_mcq')"><span>🧠</span>Auto MCQ</div>
+        <div class="menu-tile" onclick="nav('weak')"><span>⚠️</span>Weak Area</div>
+        <div class="menu-tile" onclick="nav('ocr')"><span>📄</span>OCR / PDF</div>
+        <div class="menu-tile" onclick="nav('notes')"><span>📖</span>EN/ML Notes</div>
+        <div class="menu-tile" onclick="nav('quiz')"><span>🎯</span>Smart CBT</div>
+        <div class="menu-tile" onclick="nav('mock')"><span>⏱️</span>Mock Test</div>
+        <div class="menu-tile" onclick="nav('qbank')"><span>🔍</span>Q-Search</div>
+        <div class="menu-tile" onclick="nav('flash')"><span>🧠</span>Flashcards</div>
+        <div class="menu-tile" onclick="nav('addq')"><span>➕</span>Add PYQ</div>
+        <div class="menu-tile" onclick="nav('hist')"><span>📈</span>History</div>
+        <div class="menu-tile" onclick="nav('backup')"><span>💾</span>CSV/Backup</div>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gold);margin:10px 0 6px 0;font-size:15px">📊 Kerala PSC Syllabus Module Mastery</h3>
+    ${modRows}`;
+}
+
+function showResetConfirm() {
+  const box = document.getElementById('resetBox');
+  if (!box) return;
+  box.innerHTML = `
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;text-align:center">
+      <div style="color:#dc2626;font-size:13px;font-weight:700;margin-bottom:8px">
+        ⚠️ Ella questions-um notes-um delete cheyyano? (Thirichedkkan kazhiyilla!)
+      </div>
+      <div class="grid2" style="margin-bottom:0">
+        <button class="btn" style="background:#64748b;margin:0" onclick="render()">❌ Cancel</button>
+        <button class="btn" style="background:#dc2626;margin:0" onclick="factoryResetDB()">🗑️ Yes, Delete All</button>
+      </div>
+    </div>`;
+}
+
+function factoryResetDB() {
+  DB.questions = [];
+  DB.notes = [];
+  DB.history = [];
+  quizList = [];
+  qIdx = 0;
+  fcIdx = 0;
+  fcRevealed = false;
+  noteSelectMode = false;
+  selectedNoteIds.clear();
+  pendingDeleteNoteId = null;
+  pendingBulkDelete = false;
+  localStorage.removeItem(STORAGE_KEY);
+  saveLocal();
+  render();
+  const box = document.getElementById('resetBox');
+  if (box) {
+    box.innerHTML = `<div class="kp-box" style="margin-top:0">✅ Ella data-yum delete cheythu. Ini fresh aayi thudangam!</div>`;
+  }
+}
+
+function practiceCat(cat) {
+  quizList = DB.questions.filter(q => q.category === cat);
+  quizBanner = '📂 ' + cat;
+  qIdx = 0; nav('quiz');
+}
+
+function practiceNote(title, fallbackCat) {
+  const qs = DB.questions.filter(q => q.exam_source_code === title);
+  if (!qs.length) {
+    alert('Ee note-il ninnum tag cheytha MCQs illa. Module MCQs open cheyyunnu.');
+    practiceCat(fallbackCat);
+    return;
+  }
+  quizList = qs;
+  quizBanner = '📝 ' + title + ' (' + qs.length + ' Qs)';
+  qIdx = 0; nav('quiz');
+}
+
+function startDueQuiz() {
+  quizList = getDueQuestions();
+  if (!quizList.length) quizList = [...DB.questions];
+  quizBanner = '📅 Due Today Spaced Repetition (' + quizList.length + ' Qs)';
+  qIdx = 0; curTab = 'quiz'; renderQuiz(document.getElementById('appView'));
+}
+
+// SAVE GEMINI KEY ONLY
+function saveGeminiKeyOnly(id) {
+  const el = document.getElementById(id);
+  const key = ((el && el.value) || '').replace(/\s+/g, '');
+  if (key.length < 20) { alert('Key is too short. Paste the full Gemini API key.'); return; }
+  try {
+    localStorage.setItem(KEY_STORAGE, key);
+    if (el) el.value = key;
+    alert('✅ API Key saved on this phone!');
+  } catch (e) {
+    alert('Save failed: ' + e.message + ' (turn off Incognito/Private mode)');
+  }
+}
+
+// FORCE ENGLISH MCQs
+const ML_RE = /[\u0D00-\u0D7F]/;
+function mcqHasMalayalam(m) {
+  return ['question', 'opt_a', 'opt_b', 'opt_c', 'opt_d', 'memory_trick'].some(k => ML_RE.test(String((m && m[k]) || '')));
+}
+async function forceEnglishMcqs(key, arr) {
+  const bad = [];
+  arr.forEach((m, i) => { if (mcqHasMalayalam(m)) bad.push(i); });
+  if (!bad.length) return arr;
+  const payload = bad.map(i => arr[i]);
+  const p = 'Translate every text field of these Nursing MCQs into ENGLISH ONLY (no Malayalam script at all). Keep the same keys and keep the correct_opt value unchanged. Return ONLY a valid JSON array with the same number of objects in the same order.\n' + JSON.stringify(payload);
+  let tr = [];
+  try {
+    const r = await callGeminiParts(key, [{text: p}]);
+    const c = r.text.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+    tr = JSON.parse(c.substring(c.indexOf('['), c.lastIndexOf(']') + 1));
+  } catch (e) { tr = []; }
+  if (!Array.isArray(tr) || tr.length !== bad.length) tr = [];
+  const out = [];
+  arr.forEach((m, i) => {
+    const bi = bad.indexOf(i);
+    if (bi === -1) { out.push(m); return; }
+    const t = tr[bi];
+    if (t && t.question && !mcqHasMalayalam(t)) out.push(Object.assign({}, m, t, {correct_opt: m.correct_opt}));
+  });
+  return out;
+}
+
+// 2. GEMINI NOTE TO AUTO MCQ EXTRACTOR
+function renderGeminiMcq(v) {
+  const savedKey = localStorage.getItem(KEY_STORAGE) || '';
+  const opts = DB.modules.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  v.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">🧠 Study Note -> Auto Nursing MCQ Extractor</b>
+      <input type="password" id="gMcqKey" placeholder="🔑 Paste Gemini API Key..." value="${esc(savedKey)}">
+      <button class="btn" style="background:#2563eb" onclick="saveGeminiKeyOnly('gMcqKey')">💾 Save API Key</button>
+      <select id="gMcqCat">
+        <option value="Auto-Detect Module">🔍 Auto-Detect Nursing Module</option>
+        ${opts}
+      </select>
+      <textarea id="gMcqText" rows="6" onpaste="autoCleanPaste(this)" placeholder="📄 Paste your detailed Nursing study note here..."></textarea>
+      <button class="btn" onclick="extractGeminiNoteMCQs()">🎯 Extract Nursing MCQs & Save</button>
+      <button class="btn" style="background:#059669" onclick="saveGeminiNoteOnly()">💾 Save as Descriptive Note only</button>
+      <div id="gMcqStatus" style="margin-top:10px"></div>
+    </div>`;
+}
+
+async function extractGeminiNoteMCQs() {
+  const txt = cleanBulletText(document.getElementById('gMcqText').value.trim());
+  const cat = document.getElementById('gMcqCat').value;
+  const key = document.getElementById('gMcqKey').value.trim();
+  const st = document.getElementById('gMcqStatus');
+
+  if (!txt) return alert('Paste a note first!');
+  if (key.length < 20) { st.innerHTML = '<div class="kp-box">🔑 Please provide a valid Gemini API key.</div>'; return; }
+
+  try { localStorage.setItem(KEY_STORAGE, key); } catch(e) {}
+  st.innerHTML = '<p style="color:var(--acc)">⏳ AI is generating Assistant Professor level Nursing MCQs... (10-20 seconds)</p>';
+
+  const prompt = `You are an expert Professor of Nursing and Kerala PSC (DME - Assistant Professor in Nursing) exam question setter. Read this study note carefully and generate AT LEAST 20 to 35 high-quality OMR Multiple Choice Questions suitable for Assistant Professor in Nursing (M.Sc Nursing / Kerala PSC / AIIMS standard). DO NOT STOP AT 10! Convert EVERY SINGLE clinical fact, drug, normal value, nursing intervention, theory, act, year, research concept, and bullet point in the note into a separate MCQ. STRICT RULE: Even if the study note is in Malayalam or Bilingual, you MUST translate and write ALL questions, ALL options, and memory_trick STRICTLY in ENGLISH ONLY (no Malayalam words or script). Return ONLY a valid JSON array of objects with keys: "question", "opt_a", "opt_b", "opt_c", "opt_d", "correct_opt" (A/B/C/D), "memory_trick". NOTE:\n${txt.substring(0, 30000)}`;
+
+  try {
+    const r = await callGeminiParts(key, [{text: prompt}]);
+    let cleaned = r.text.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+    const sIdx = cleaned.indexOf('[');
+    const eIdx = cleaned.lastIndexOf(']');
+    const title = "Note: " + txt.substring(0, 32).replace(/\n/g, ' ') + "...";
+    let added = 0;
+
+    let arr = [];
+    if (sIdx !== -1) {
+      if (eIdx !== -1 && eIdx > sIdx) {
+        try { arr = JSON.parse(cleaned.substring(sIdx, eIdx + 1)); } catch(e) { arr = []; }
+      }
+      if (!arr.length) {
+        let lb = cleaned.lastIndexOf('}');
+        while (lb > sIdx) {
+          try { arr = JSON.parse(cleaned.substring(sIdx, lb + 1) + ']'); break; }
+          catch(e) { lb = cleaned.lastIndexOf('}', lb - 1); }
+        }
+      }
+    }
+    if (arr.length) {
+      arr = await forceEnglishMcqs(key, arr);
+      arr.forEach(item => {
+        if (item.question && item.opt_a && item.opt_b) {
+          const qCat = (cat === 'Auto-Detect Module') ? detectModule(item.question + ' ' + item.memory_trick) : cat;
+          const newQ = {
+            id: Date.now() + added, category: qCat, question: item.question,
+            opt_a: item.opt_a, opt_b: item.opt_b, opt_c: item.opt_c, opt_d: item.opt_d,
+            correct_opt: item.correct_opt || 'A', memory_trick: item.memory_trick || '💡 Extracted via AI',
+            box_level: 1, wrong_count: 0, right_count: 0, exam_year: 'Note Extracted',
+            next_review_date: todayStr, verified_key: 1, exam_source_code: title
+          };
+          DB.questions.unshift(newQ);
+          added++;
+        }
+      });
+    }
+
+    const finalMod = (cat === 'Auto-Detect Module') ? detectModule(txt) : cat;
+    const newNote = {
+      id: Date.now(), category: finalMod, note_type: 'Long Answer', title: title,
+      content_en: txt, content_ml: txt, key_points: '⚡ Generated from Study Note'
+    };
+    DB.notes.unshift(newNote);
+    saveLocal();
+
+    st.innerHTML = `<div class="kp-box">✅ Successfully extracted ${added} Nursing MCQs and saved the note!</div>`;
+  } catch (e) {
+    st.innerHTML = '<div class="kp-box">❌ Generation Error: ' + esc(e.message) + '</div>';
+  }
+}
+
+function saveGeminiNoteOnly() {
+  const txt = cleanBulletText(document.getElementById('gMcqText').value.trim());
+  const cat = document.getElementById('gMcqCat').value;
+  if (!txt) return alert('Paste a note first!');
+  const finalMod = (cat === 'Auto-Detect Module') ? detectModule(txt) : cat;
+  const title = "Note: " + txt.substring(0, 32).replace(/\n/g, ' ') + "...";
+  const newNote = {
+    id: Date.now(), category: finalMod, note_type: 'Long Answer', title: title,
+    content_en: txt, content_ml: txt, key_points: '⚡ Imported Study Note'
+  };
+  DB.notes.unshift(newNote);
+  saveLocal();
+  alert('✅ Note saved successfully!');
+  nav('notes');
+}
+
+// 3. WEAK AREA DETECTOR
+function renderWeak(v) {
+  const mods = DB.modules.map(m => {
+    const qs = DB.questions.filter(q => q.category === m);
+    const wrg = qs.reduce((a,b)=>a+(b.wrong_count||0), 0);
+    const rgt = qs.reduce((a,b)=>a+(b.right_count||0), 0);
+    return {m, tot: qs.length, wrg, rgt};
+  }).sort((a,b) => b.wrg - a.wrg);
+
+  v.innerHTML = `<h3 style="color:var(--gold);margin-top:0">⚠️ Weak Area Detector</h3>` +
+    mods.map(x => `
+      <div class="card">
+        <b>${esc(x.m)}</b><br>
+        <span style="font-size:12px;color:var(--sub)">❌ Wrong: ${x.wrg} | ✅ Right: ${x.rgt} | Total: ${x.tot}</span>
+        <button class="btn" style="background:${x.wrg > 0 ? '#e11d48' : '#059669'}" data-m="${esc(x.m)}" onclick="practiceCat(this.dataset.m)">🎯 Fix Module</button>
+      </div>`).join('');
+}
+
+// 4. VISION AI / OCR & PYQ PDF UPLOADER
+function renderOCR(v) {
+  const savedKey = localStorage.getItem(KEY_STORAGE) || '';
+  v.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">🔑 Gemini API Key (Needed for PDF & Image AI)</b>
+      <input type="password" id="ocrKey" placeholder="🔑 Paste Gemini API Key..." value="${esc(savedKey)}">
+      <button class="btn" style="background:#2563eb" onclick="saveGeminiKeyOnly('ocrKey')">💾 Save API Key</button>
+    </div>
+
+    <div class="card" style="border-left:4px solid #0f766e">
+      <b style="color:var(--gold)">📄 Upload Previous Year Question Paper (PDF)</b>
+      <p style="font-size:12px;color:var(--sub);margin:4px 0 8px 0">Kerala PSC / AIIMS Nursing PYQ PDF (max 15 MB) direct upload cheythal AI automatic aayi MCQs & Answers extract cheythu save cheyyum.</p>
+      <input id="pyqPdfYear" placeholder="📅 Exam Year / Name (e.g. KPSC 2024)" value="KPSC PYQ">
+      <input type="file" id="pyqPdfFile" accept="application/pdf,.pdf">
+      <button class="btn" style="background:#0f766e" onclick="runPyqPdfUpload()">🚀 Extract MCQs from PYQ PDF</button>
+      <div id="pdfStatus" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <b style="color:var(--gold)">🖼️ Image Vision OCR / Paste Text</b>
+      <input type="file" id="ocrFile" accept="image/*" onchange="runImageVisionOCR(this)">
+      <textarea id="ocrText" rows="7" onpaste="autoCleanPaste(this)" placeholder="📄 Or paste Nursing question paper text here..."></textarea>
+      <div class="grid2">
+        <button class="btn" onclick="extractAndSaveMCQs()">🎯 Extract & Save MCQs</button>
+        <button class="btn" style="background:#059669" onclick="saveOcrAsNote()">💾 Save as Study Note</button>
+      </div>
+      <div id="ocrStatus"></div>
+    </div>`;
+}
+
+async function runPyqPdfUpload() {
+  const fileEl = document.getElementById('pyqPdfFile');
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  const st = document.getElementById('pdfStatus');
+  if (!file) { alert('Please select a PYQ PDF file first!'); return; }
+  if (file.size > 15 * 1024 * 1024) {
+    st.innerHTML = '<div class="kp-box">⚠️ PDF file 15 MB-il kooduthal aanu. Compress cheythitt upload cheyyuka.</div>';
+    return;
+  }
+  const key = (document.getElementById('ocrKey').value || '').replace(/\s+/g, '');
+  if (key.length < 20) {
+    st.innerHTML = '<div class="kp-box">🔑 Mukalil Gemini API Key paste cheythu Save cheyyuka.</div>';
+    return;
+  }
+  try { localStorage.setItem(KEY_STORAGE, key); } catch(e) {}
+  const examYr = (document.getElementById('pyqPdfYear').value || '').trim() || 'KPSC PYQ';
+
+  st.innerHTML = '<p style="color:var(--acc);font-weight:700">⏳ Reading PYQ PDF with Gemini AI... (20-45 seconds, please wait)</p>';
+
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const b64 = reader.result.split(',')[1];
+    const prompt = `You are an expert Professor of Nursing. Extract ALL Multiple Choice Questions (MCQs) from this Previous Year Question Paper PDF.
+For every question found, return a JSON object with these exact keys:
+- "question": string (the full question text in English)
+- "opt_a": string
+- "opt_b": string
+- "opt_c": string
+- "opt_d": string
+- "correct_opt": "A" or "B" or "C" or "D" (use the answer key if present in the PDF, otherwise provide the clinically/scientifically correct answer)
+- "memory_trick": string (short clinical rationale or explanation in English)
+STRICT RULE: Return ONLY a valid JSON array of objects. Do not include markdown prose outside the JSON array.`;
+
+    try {
+      const r = await callGeminiParts(key, [
+        {text: prompt},
+        {inlineData: {mimeType: 'application/pdf', data: b64}}
+      ]);
+      let cleaned = r.text.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+      const sIdx = cleaned.indexOf('[');
+      const eIdx = cleaned.lastIndexOf(']');
+      let arr = [];
+      if (sIdx !== -1) {
+        if (eIdx !== -1 && eIdx > sIdx) {
+          try { arr = JSON.parse(cleaned.substring(sIdx, eIdx + 1)); } catch(e) { arr = []; }
+        }
+        if (!arr.length) {
+          let lb = cleaned.lastIndexOf('}');
+          while (lb > sIdx) {
+            try { arr = JSON.parse(cleaned.substring(sIdx, lb + 1) + ']'); break; }
+            catch(e) { lb = cleaned.lastIndexOf('}', lb - 1); }
+          }
+        }
+      }
+      if (!arr.length) {
+        st.innerHTML = '<div class="kp-box">⚠️ PDF-il ninnum valid MCQs extract cheyyan kazhinjilla. Clear PDF aano ennu check cheyyuka.</div>';
+        return;
+      }
+      arr = await forceEnglishMcqs(key, arr);
+      const existingSet = new Set(DB.questions.map(q => String(q.question || '').trim().toLowerCase()));
+      let added = 0;
+      arr.forEach(item => {
+        const qTxt = String(item.question || '').trim();
+        if (qTxt && item.opt_a && item.opt_b && !existingSet.has(qTxt.toLowerCase())) {
+          existingSet.add(qTxt.toLowerCase());
+          let corr = String(item.correct_opt || 'A').trim().toUpperCase();
+          if (!['A','B','C','D'].includes(corr)) corr = 'A';
+          const newQ = {
+            id: Date.now() + added,
+            category: detectModule(qTxt + ' ' + (item.memory_trick || '')),
+            question: qTxt,
+            opt_a: String(item.opt_a || '').trim(),
+            opt_b: String(item.opt_b || '').trim(),
+            opt_c: String(item.opt_c || '').trim(),
+            opt_d: String(item.opt_d || '').trim(),
+            correct_opt: corr,
+            memory_trick: String(item.memory_trick || '💡 Extracted from PYQ PDF').trim(),
+            box_level: 1, wrong_count: 0, right_count: 0,
+            exam_year: examYr,
+            next_review_date: todayStr,
+            verified_key: 1,
+            exam_source_code: file.name
+          };
+          DB.questions.unshift(newQ);
+          added++;
+        }
+      });
+      saveLocal();
+      st.innerHTML = `<div class="kp-box">✅ Success! Extracted & saved <b>${added}</b> PYQ MCQs from <b>${esc(file.name)}</b> (auto-sorted into Kerala PSC Nursing modules)!</div>`;
+    } catch (e) {
+      st.innerHTML = '<div class="kp-box">❌ PDF Extraction Error: ' + esc(e.message) + '</div>';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function runImageVisionOCR(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const key = document.getElementById('ocrKey').value.replace(/\s+/g, '');
+  const st = document.getElementById('ocrStatus');
+  if (key.length < 20) { st.innerHTML = '<div class="kp-box">🔑 Enter your Gemini API Key above to scan images.</div>'; return; }
+  try { localStorage.setItem(KEY_STORAGE, key); } catch(e) {}
+  st.innerHTML = '<p style="color:var(--acc)">⏳ Scanning image with Gemini Vision...</p>';
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const b64 = reader.result.split(',')[1];
+    try {
+      const r = await callGeminiParts(key, [
+        {text: 'Read all English and Malayalam text from this Nursing exam/note image accurately. Preserve question numbers and options (A), (B), (C), (D).'},
+        {inlineData: {mimeType: file.type || 'image/jpeg', data: b64}}
+      ]);
+      document.getElementById('ocrText').value = r.text;
+      st.innerHTML = '<div class="kp-box">✅ OCR Complete! Click Extract & Save MCQs below.</div>';
+    } catch (e) {
+      st.innerHTML = '<div class="kp-box">❌ OCR Error: ' + esc(e.message) + '</div>';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function extractAndSaveMCQs() {
+  const text = document.getElementById('ocrText').value.trim();
+  if (!text) return alert('Paste or scan text first!');
+  const qRe = /(?:^|\n)\s*(\d{1,3})\s*[\.\)]\s+/g;
+  const optRe = /(?:^|\s)(?:\(([a-dA-D])\)|([A-Da-d])[\)\.])\s+/g;
+  const splits = [...text.matchAll(qRe)];
+  let added = 0;
+  for (let i = 0; i < splits.length; i++) {
+    const start = splits[i].index + splits[i][0].length;
+    const end = (i + 1 < splits.length) ? splits[i + 1].index : text.length;
+    const block = text.slice(start, end).trim();
+    const opts = [...block.matchAll(optRe)];
+    if (opts.length >= 4) {
+      const stem = block.slice(0, opts[0].index).replace(/\s+/g, ' ').trim();
+      const map = {};
+      for (let j = 0; j < opts.length; j++) {
+        const letKey = (opts[j][1] || opts[j][2]).toUpperCase();
+        const oStart = opts[j].index + opts[j][0].length;
+        const oEnd = (j + 1 < opts.length) ? opts[j + 1].index : block.length;
+        if (!map[letKey]) map[letKey] = block.slice(oStart, oEnd).replace(/\s+/g, ' ').trim();
+      }
+      if (map.A && map.B && map.C && map.D && stem.length > 3) {
+        const newQ = {
+          id: Date.now() + added, category: detectModule(stem), question: stem,
+          opt_a: map.A, opt_b: map.B, opt_c: map.C, opt_d: map.D, correct_opt: 'A',
+          memory_trick: '⚠️ Imported via Mobile OCR', box_level: 1, wrong_count: 0, right_count: 0,
+          exam_year: 'OCR Import', next_review_date: todayStr, verified_key: 0
+        };
+        DB.questions.unshift(newQ);
+        added++;
+      }
+    }
+  }
+  saveLocal();
+  alert('🎯 Extracted & Saved ' + added + ' MCQs!');
+}
+
+function saveOcrAsNote() {
+  const txt = cleanBulletText(document.getElementById('ocrText').value.trim());
+  if (!txt) return;
+  const n = {id: Date.now(), category: detectModule(txt), note_type: 'Long Answer', title: 'Imported OCR Note', content_en: txt, content_ml: txt, key_points: '⚡ Imported from OCR'};
+  DB.notes.unshift(n);
+  saveLocal();
+  alert('✅ Saved to Descriptive Notes!');
+  nav('notes');
+}
+
+// 5. DESCRIPTIVE NOTES
+function getFilteredNotes() {
+  const kw = noteSearch.toLowerCase();
+  return DB.notes.filter(n => {
+    const catOk = (noteCat === 'ALL') || (n.category === noteCat);
+    const kwOk = !kw || (n.title||'').toLowerCase().includes(kw) || (n.content_en||'').toLowerCase().includes(kw) || (n.content_ml||'').toLowerCase().includes(kw);
+    return catOk && kwOk;
+  });
+}
+
+function renderNotes(v) {
+  const filtered = getFilteredNotes();
+  const validIds = new Set(DB.notes.map(n => String(n.id)));
+  [...selectedNoteIds].forEach(id => { if (!validIds.has(id)) selectedNoteIds.delete(id); });
+  const allVisibleSelected = filtered.length > 0 && filtered.every(n => selectedNoteIds.has(String(n.id)));
+
+  const bulkBar = noteSelectMode ? `
+    <div style="background:var(--card-alt);border:1px solid var(--brd);border-radius:10px;padding:10px;margin-top:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <button class="btn" style="width:auto;padding:7px 10px;margin:0;background:#64748b;font-size:12px" onclick="toggleSelectAllNotes()">
+          ${allVisibleSelected ? '⬜ Unselect All' : '☑️ Select All (' + filtered.length + ')'}
+        </button>
+        <button class="btn" style="width:auto;padding:7px 12px;margin:0;background:${selectedNoteIds.size ? '#dc2626' : '#94a3b8'};font-size:12px" ${selectedNoteIds.size ? '' : 'disabled'} onclick="askBulkDeleteNotes()">
+          🗑️ Delete Selected (${selectedNoteIds.size})
+        </button>
+      </div>
+      ${pendingBulkDelete && selectedNoteIds.size ? `
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px;margin-top:8px;text-align:center">
+          <div style="color:#dc2626;font-size:13px;font-weight:700;margin-bottom:8px">
+            ⚠️ Delete ${selectedNoteIds.size} selected note(s)?
+          </div>
+          <div class="grid2" style="margin-bottom:0">
+            <button class="btn" style="background:#64748b;margin:0" onclick="pendingBulkDelete=false;renderNotes(document.getElementById('appView'))">❌ Cancel</button>
+            <button class="btn" style="background:#dc2626;margin:0" onclick="confirmBulkDeleteNotes()">🗑️ Yes, Delete</button>
+          </div>
+        </div>` : ''}
+    </div>` : '';
+
+  v.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <b style="color:var(--gold)">📖 Nursing Study Notes (${DB.notes.length})</b>
+        <div style="display:flex;gap:6px">
+          ${DB.notes.length ? `<button class="btn" style="width:auto;padding:6px 10px;margin:0;background:${noteSelectMode ? '#475569' : '#e11d48'};font-size:12px" onclick="toggleNoteSelectMode()">${noteSelectMode ? '✖️ Done' : '☑️ Select'}</button>` : ''}
+          <button class="btn" style="width:auto;padding:6px 10px;margin:0;background:#059669;font-size:12px" onclick="showAddNoteModal()">➕ Add Note</button>
+        </div>
+      </div>
+      <input placeholder="🔎 Search notes in English or Malayalam..." value="${esc(noteSearch)}" oninput="noteSearch=this.value;renderNotesListOnly()">
+      <select onchange="noteCat=this.value;renderNotes(document.getElementById('appView'))">
+        <option value="ALL" ${noteCat==='ALL'?'selected':''}>📂 All Modules (${DB.notes.length})</option>
+        ${DB.modules.map(m => {
+          const cnt = DB.notes.filter(n => n.category === m).length;
+          return `<option value="${esc(m)}" ${noteCat===m?'selected':''}>${esc(m)} (${cnt})</option>`;
+        }).join('')}
+      </select>
+      <select onchange="noteLang=this.value;renderNotesListOnly()">
+        <option value="both" ${noteLang==='both'?'selected':''}>Both (EN + മലയാളം)</option>
+        <option value="en" ${noteLang==='en'?'selected':''}>🇬🇧 English Only</option>
+        <option value="ml" ${noteLang==='ml'?'selected':''}>🇮🇳 മലയാളം മാത്രം</option>
+      </select>
+      ${bulkBar}
+      ${noteStatusMsg ? `<div class="kp-box" style="margin-top:8px;margin-bottom:0">${esc(noteStatusMsg)}</div>` : ''}
+    </div>
+    <div id="addNoteBox"></div>
+    <div id="notesListWrap"></div>`;
+
+  renderNotesListOnly();
+}
+
+function renderNotesListOnly() {
+  const wrap = document.getElementById('notesListWrap');
+  if (!wrap) return;
+  const filtered = getFilteredNotes();
+  if (!filtered.length) {
+    wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--sub)">📭 No study notes found. Use Auto MCQ or Add Note!</div>`;
+    return;
+  }
+  wrap.innerHTML = filtered.map(n => {
+    const idStr = String(n.id);
+    const isSel = selectedNoteIds.has(idStr);
+    const isConfirming = pendingDeleteNoteId === idStr;
+    return `
+      <div class="card" style="${noteSelectMode && isSel ? 'border:2px solid #dc2626;' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="display:flex;align-items:center;gap:8px;flex:1;${noteSelectMode ? 'cursor:pointer;' : ''}" ${noteSelectMode ? `onclick="toggleNoteCheck('${esc(idStr)}')"` : ''}>
+            ${noteSelectMode ? `<input type="checkbox" style="width:20px;height:20px;margin:0;accent-color:#dc2626;flex:0 0 auto" ${isSel ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleNoteCheck('${esc(idStr)}')">` : ''}
+            <span class="pill" style="margin:0">${esc(n.category)}</span>
+          </div>
+          ${!noteSelectMode ? `<button class="btn" style="width:auto;padding:4px 9px;margin:0;background:#fee2e2;color:#dc2626;font-size:12px" onclick="askDeleteSingleNote('${esc(idStr)}')">🗑️ Delete</button>` : ''}
+        </div>
+        ${isConfirming ? `
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
+            <div style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:6px">⚠️ Delete this note?</div>
+            <div class="grid2" style="margin-bottom:0">
+              <button class="btn" style="background:#64748b;margin:0;padding:7px;font-size:12px" onclick="pendingDeleteNoteId=null;renderNotesListOnly()">❌ Cancel</button>
+              <button class="btn" style="background:#dc2626;margin:0;padding:7px;font-size:12px" onclick="confirmDeleteSingleNote('${esc(idStr)}')">🗑️ Yes, Delete</button>
+            </div>
+          </div>` : ''}
+        <h3 style="margin:4px 0;color:var(--gold)" ${noteSelectMode ? `onclick="toggleNoteCheck('${esc(idStr)}')"` : ''}>${esc(n.title)}</h3>
+        ${noteLang !== 'ml' ? `<div class="en-box">${esc(cleanBulletText(n.content_en))}</div>` : ''}
+        ${noteLang !== 'en' && (n.content_ml || '').trim() && (noteLang === 'ml' || (n.content_ml || '').trim() !== (n.content_en || '').trim()) ? `<div class="ml-box">${esc(cleanBulletText(n.content_ml))}</div>` : ''}
+        ${n.key_points ? `<div class="kp-box">${esc(cleanBulletText(n.key_points))}</div>` : ''}
+        ${!noteSelectMode ? `<div class="grid2" style="margin-bottom:0;margin-top:8px">
+          <button class="btn" style="background:#059669;margin:0;font-size:12px;padding:9px" data-t="${esc(n.title)}" data-cat="${esc(n.category)}" onclick="practiceNote(this.dataset.t, this.dataset.cat)">📝 This Note MCQs</button>
+          <button class="btn" style="margin:0;font-size:12px;padding:9px" data-cat="${esc(n.category)}" onclick="practiceCat(this.dataset.cat)">🎯 Module MCQs</button>
+        </div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function toggleNoteSelectMode() {
+  noteSelectMode = !noteSelectMode;
+  selectedNoteIds.clear();
+  pendingBulkDelete = false;
+  pendingDeleteNoteId = null;
+  noteStatusMsg = '';
+  renderNotes(document.getElementById('appView'));
+}
+
+function toggleNoteCheck(idStr) {
+  if (selectedNoteIds.has(idStr)) selectedNoteIds.delete(idStr);
+  else selectedNoteIds.add(idStr);
+  pendingBulkDelete = false;
+  renderNotes(document.getElementById('appView'));
+}
+
+function toggleSelectAllNotes() {
+  const filtered = getFilteredNotes();
+  const allSel = filtered.length > 0 && filtered.every(n => selectedNoteIds.has(String(n.id)));
+  if (allSel) filtered.forEach(n => selectedNoteIds.delete(String(n.id)));
+  else filtered.forEach(n => selectedNoteIds.add(String(n.id)));
+  pendingBulkDelete = false;
+  renderNotes(document.getElementById('appView'));
+}
+
+function askBulkDeleteNotes() {
+  if (!selectedNoteIds.size) return;
+  pendingBulkDelete = true;
+  renderNotes(document.getElementById('appView'));
+}
+
+function confirmBulkDeleteNotes() {
+  const delCount = selectedNoteIds.size;
+  if (!delCount) return;
+  DB.notes = DB.notes.filter(n => !selectedNoteIds.has(String(n.id)));
+  selectedNoteIds.clear();
+  pendingBulkDelete = false;
+  if (!DB.notes.length) noteSelectMode = false;
+  noteStatusMsg = `✅ Deleted ${delCount} note(s)!`;
+  saveLocal();
+  renderNotes(document.getElementById('appView'));
+}
+
+function askDeleteSingleNote(idStr) {
+  pendingDeleteNoteId = (pendingDeleteNoteId === idStr) ? null : idStr;
+  noteStatusMsg = '';
+  renderNotesListOnly();
+}
+
+function confirmDeleteSingleNote(idStr) {
+  DB.notes = DB.notes.filter(n => String(n.id) !== idStr);
+  pendingDeleteNoteId = null;
+  noteStatusMsg = '✅ Note deleted!';
+  saveLocal();
+  renderNotes(document.getElementById('appView'));
+}
+
+function showAddNoteModal() {
+  const b = document.getElementById('addNoteBox');
+  const opts = DB.modules.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  b.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">➕ Add Bilingual Nursing Note</b>
+      <select id="nnCat">${opts}</select>
+      <input id="nnTitle" placeholder="📌 Note Title...">
+      <textarea id="nnEn" rows="4" onpaste="autoCleanPaste(this)" placeholder="🇬🇧 English Note..."></textarea>
+      <textarea id="nnMl" rows="4" onpaste="autoCleanPaste(this)" placeholder="🇮🇳 മലയാളം നോട്ട് (Optional)..."></textarea>
+      <input id="nnKp" placeholder="⚡ Key Points...">
+      <div class="grid2" style="margin-bottom:0">
+        <button class="btn" style="background:#64748b;margin:0" onclick="document.getElementById('addNoteBox').innerHTML=''">❌ Cancel</button>
+        <button class="btn" style="background:#059669;margin:0" onclick="saveManualNote()">💾 Save Note</button>
+      </div>
+    </div>`;
+}
+
+function saveManualNote() {
+  const title = document.getElementById('nnTitle').value.trim();
+  if (!title) {
+    noteStatusMsg = '⚠️ Enter note title first!';
+    renderNotes(document.getElementById('appView'));
+    return;
+  }
+  const n = {
+    id: Date.now(), category: document.getElementById('nnCat').value, note_type: 'Long Answer',
+    title, content_en: cleanBulletText(document.getElementById('nnEn').value.trim()),
+    content_ml: cleanBulletText(document.getElementById('nnMl').value.trim()), key_points: cleanBulletText(document.getElementById('nnKp').value.trim())
+  };
+  DB.notes.unshift(n);
+  noteStatusMsg = '✅ Note saved successfully!';
+  saveLocal();
+  renderNotes(document.getElementById('appView'));
+}
+
+// 6. SMART CBT PRACTICE
+function renderQuiz(v) {
+  let pool = quizList.length ? quizList : DB.questions;
+  if (onlyVerified) pool = pool.filter(q => q.verified_key === 1);
+  if (!pool.length) {
+    v.innerHTML = `<div class="card" style="text-align:center"><b>No questions yet!</b><p style="font-size:13px;color:var(--sub)">Auto MCQ tab-il study note paste cheythu questions generate cheyyam.</p><button class="btn" onclick="nav('gemini_mcq')">🧠 Go to Auto MCQ</button></div>`;
+    return;
+  }
+  if (qIdx >= pool.length) qIdx = 0;
+  const q = pool[qIdx];
+  const vBadge = q.verified_key ? '✅ Key Verified' : '⚠️ Tap to Verify Key';
+  const timerHtml = isMockActive ? `<div class="pill" id="mockClock" style="background:#e11d48;color:#fff;font-size:13px">⏱️ ${Math.floor(mockSecLeft/60)}:${String(mockSecLeft%60).padStart(2,'0')}</div>` : '';
+
+  v.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="color:var(--gold);font-size:13px">${esc(quizBanner)}</b>
+        ${timerHtml}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px">
+        <span class="pill">Q ${qIdx+1}/${pool.length} • Box ${q.box_level||1} • Due: ${esc(q.next_review_date || 'Today')}</span>
+        <span class="pill" style="background:${q.verified_key?'#059669':'#d97706'};color:#fff;cursor:pointer" onclick="toggleVerifyCurrent()">${vBadge}</span>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin:12px 0;line-height:1.5">${esc(q.question)}</div>
+      <button class="opt-btn" id="optA" onclick="ans('A')">(A) ${esc(q.opt_a)}</button>
+      <button class="opt-btn" id="optB" onclick="ans('B')">(B) ${esc(q.opt_b)}</button>
+      <button class="opt-btn" id="optC" onclick="ans('C')">(C) ${esc(q.opt_c)}</button>
+      <button class="opt-btn" id="optD" onclick="ans('D')">(D) ${esc(q.opt_d)}</button>
+      <div id="trk" style="display:none" class="kp-box"></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn" style="background:#64748b" onclick="qIdx=(qIdx-1+${pool.length})%${pool.length};render()">⬅️ Previous</button>
+        <button class="btn" onclick="qIdx=(qIdx+1)%${pool.length};render()">Next ➡️</button>
+      </div>
+      ${isMockActive ? `<button class="btn" style="background:#e11d48" onclick="finishMockExam()">🏁 Submit Mock Test (${mockScore}/${mockAnswered})</button>` : ''}
+    </div>`;
+}
+
+function toggleVerifyCurrent() {
+  let pool = quizList.length ? quizList : DB.questions;
+  if (onlyVerified) pool = pool.filter(q => q.verified_key === 1);
+  const q = pool[qIdx];
+  if (!q) return;
+  q.verified_key = q.verified_key ? 0 : 1;
+  saveLocal();
+  render();
+}
+
+function ans(c) {
+  let pool = quizList.length ? quizList : DB.questions;
+  if (onlyVerified) pool = pool.filter(q => q.verified_key === 1);
+  const q = pool[qIdx];
+  ['A','B','C','D'].forEach(k => {
+    const b = document.getElementById('opt'+k);
+    if (!b) return;
+    b.disabled = true;
+    if (k === q.correct_opt) { b.style.background = '#059669'; b.style.color = '#fff'; b.style.borderColor = '#059669'; }
+    else if (k === c) { b.style.background = '#e11d48'; b.style.color = '#fff'; b.style.borderColor = '#e11d48'; }
+  });
+  const ok = (c === q.correct_opt);
+  if (isMockActive) { mockAnswered++; if (ok) mockScore++; }
+  const intervals = {1:0, 2:1, 3:3, 4:7, 5:14};
+  q.box_level = ok ? Math.min(5, (q.box_level||1)+1) : 1;
+  const d = new Date();
+  d.setDate(d.getDate() + (ok ? intervals[q.box_level] : 0));
+  q.next_review_date = d.toISOString().slice(0, 10);
+  if (ok) q.right_count = (q.right_count||0) + 1; else q.wrong_count = (q.wrong_count||0) + 1;
+  saveLocal();
+  const t = document.getElementById('trk');
+  t.style.display = 'block';
+  t.innerText = (ok ? `✅ Correct! Promoted to Box ${q.box_level} (Due: ${q.next_review_date})\n` : `❌ Wrong! Correct: (${q.correct_opt}) — Reset to Box 1\n`) + q.memory_trick;
+}
+
+// 7. TIMED MOCK TEST SIMULATOR
+function renderMockSetup(v) {
+  v.innerHTML = `
+    <div class="card" style="text-align:center">
+      <h3 style="color:var(--gold)">⏱️ Timed Mock Test Simulator</h3>
+      <p style="color:var(--sub);font-size:13px">Select number of questions to start a real-time Kerala PSC style exam:</p>
+      <select id="mockCnt">
+        <option value="10">10 Questions (10 Mins)</option>
+        <option value="25" selected>25 Questions (25 Mins)</option>
+        <option value="50">50 Questions (45 Mins)</option>
+        <option value="100">100 Questions (90 Mins)</option>
+      </select>
+      <button class="btn" style="background:#059669" onclick="startMockExam()">🚀 Start Timed Mock Exam Now</button>
+    </div>`;
+}
+
+function startMockExam() {
+  if (!DB.questions.length) return alert('Add or extract some questions first!');
+  const cnt = parseInt(document.getElementById('mockCnt').value, 10) || 25;
+  quizList = [...DB.questions].sort(() => Math.random() - 0.5).slice(0, cnt);
+  quizBanner = '⏱️ Timed Mock Exam (' + quizList.length + ' Qs)';
+  qIdx = 0; mockScore = 0; mockAnswered = 0;
+  mockSecLeft = (cnt >= 100 ? 90 : (cnt >= 50 ? 45 : cnt)) * 60;
+  isMockActive = true;
+  if (mockTimer) clearInterval(mockTimer);
+  mockTimer = setInterval(() => {
+    mockSecLeft--;
+    const el = document.getElementById('mockClock');
+    if (el) el.innerText = '⏱️ ' + Math.floor(mockSecLeft/60) + ':' + String(mockSecLeft%60).padStart(2,'0');
+    if (mockSecLeft <= 0) finishMockExam();
+  }, 1000);
+  curTab = 'quiz';
+  renderQuiz(document.getElementById('appView'));
+}
+
+function finishMockExam() {
+  const tot = quizList.length || 1;
+  const pct = Math.round((mockScore / tot) * 100);
+  DB.history.unshift({date: new Date().toLocaleString(), total: tot, score: mockScore, pct: pct});
+  stopMockTimer();
+  saveLocal();
+  alert(`🏁 Mock Exam Finished!\nScore: ${mockScore} / ${tot} (${pct}%)`);
+  nav('hist');
+}
+
+// 8. QUESTION BANK & SEARCH
+function renderQBank(v) {
+  v.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">🔍 Question Bank & Search (${DB.questions.length} Qs)</b>
+      <input placeholder="🔎 Search questions, drugs, conditions & memory tricks..." value="${esc(qbSearch)}" oninput="qbSearch=this.value;renderQBankListOnly()">
+    </div>
+    <div id="qbListWrap"></div>`;
+  renderQBankListOnly();
+}
+
+function renderQBankListOnly() {
+  const wrap = document.getElementById('qbListWrap');
+  if (!wrap) return;
+  const kw = qbSearch.toLowerCase();
+  const list = DB.questions.filter(q =>
+    !kw || (q.question||'').toLowerCase().includes(kw) || (q.memory_trick||'').toLowerCase().includes(kw) ||
+    (q.opt_a||'').toLowerCase().includes(kw) || (q.opt_b||'').toLowerCase().includes(kw) ||
+    (q.opt_c||'').toLowerCase().includes(kw) || (q.opt_d||'').toLowerCase().includes(kw)
+  ).slice(0, 80);
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--sub)">📭 No matching questions found.</div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(q => {
+    const modOpts = DB.modules.map(m => `<option value="${esc(m)}" ${m === q.category ? 'selected' : ''}>${esc(m)}</option>`).join('');
+    return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+        <span class="pill" style="margin:0">#${q.id} • ${q.verified_key?'✅ Verified':'⚠️ Unverified'}</span>
+        <button class="btn" style="width:auto;padding:4px 9px;margin:0;background:#fee2e2;color:#dc2626;font-size:12px" onclick="deleteQuestion('${esc(q.id)}')">🗑️ Delete</button>
+      </div>
+      <select style="font-size:12px;padding:6px;margin:4px 0" onchange="changeQuestionSubject('${esc(q.id)}', this.value)">${modOpts}</select>
+      <div style="font-weight:700;margin:6px 0">${esc(q.question)}</div>
+      <div style="font-size:13px;color:var(--sub)">(A) ${esc(q.opt_a)} | (B) ${esc(q.opt_b)} | (C) ${esc(q.opt_c)} | (D) ${esc(q.opt_d)}</div>
+      <div class="kp-box">🎯 Answer: (${esc(q.correct_opt)}) — ${esc(q.memory_trick)}</div>
+    </div>`;
+  }).join('');
+}
+
+function changeQuestionSubject(qId, newCat) {
+  const q = DB.questions.find(x => String(x.id) === String(qId));
+  if (!q) return;
+  q.category = newCat;
+  saveLocal();
+}
+
+function deleteQuestion(qId) {
+  if (!confirm('Ee MCQ delete cheyyano?')) return;
+  DB.questions = DB.questions.filter(x => String(x.id) !== String(qId));
+  saveLocal();
+  renderQBank(document.getElementById('appView'));
+}
+
+// 9. MEMORY TRICK FLASHCARDS
+function renderFlash(v) {
+  if (!DB.questions.length) {
+    v.innerHTML = `<div class="card" style="text-align:center;color:var(--sub)">📭 No questions available for flashcards.</div>`;
+    return;
+  }
+  if (fcIdx >= DB.questions.length) fcIdx = 0;
+  const q = DB.questions[fcIdx];
+  const map = {A: q.opt_a, B: q.opt_b, C: q.opt_c, D: q.opt_d};
+  v.innerHTML = `
+    <div class="card" style="text-align:center;padding:20px">
+      <span class="pill">🧠 Flashcard ${fcIdx+1}/${DB.questions.length} • ${esc(q.category)}</span>
+      <h3 style="margin:16px 0;font-size:18px">${esc(q.question)}</h3>
+      ${fcRevealed ? `
+        <div class="kp-box" style="text-align:left;font-size:15px">
+          🎯 Answer: (${esc(q.correct_opt)}) ${esc(map[q.correct_opt] || '')}\n\n${esc(q.memory_trick)}
+        </div>` : `
+        <button class="btn" onclick="fcRevealed=true;render()">👁️ Reveal Answer & Memory Trick</button>
+      `}
+      <div class="grid2" style="margin-top:14px">
+        <button class="btn" style="background:#64748b" onclick="fcRevealed=false;fcIdx=(fcIdx-1+${DB.questions.length})%${DB.questions.length};render()">⬅️ Prev Card</button>
+        <button class="btn" style="background:#059669" onclick="fcRevealed=false;fcIdx=(fcIdx+1)%${DB.questions.length};render()">Next Card ➡️</button>
+      </div>
+    </div>`;
+}
+
+// 10. EXAM HISTORY
+function renderHist(v) {
+  const boxes = [1,2,3,4,5].map(b => {
+    const cnt = DB.questions.filter(q => (q.box_level||1) === b).length;
+    return `<div class="card" style="display:flex;justify-content:space-between"><b>📦 Leitner Memory Box ${b}</b><span>${cnt} Questions</span></div>`;
+  }).join('');
+  const histHtml = (DB.history || []).map(h => `
+    <div class="card"><b>📅 ${esc(h.date)}</b><br><span style="color:var(--ok)">Score: ${h.score}/${h.total} (${h.pct}%)</span></div>
+  `).join('') || '<div class="card">No timed mock tests completed yet.</div>';
+  v.innerHTML = `<h3 style="color:var(--gold);margin-top:0">📈 Leitner Box Mastery</h3>${boxes}<h3 style="color:var(--gold)">⏱️ Mock Test History</h3>${histHtml}`;
+}
+
+// 11. ADD VERIFIED PYQ
+function renderAddQ(v) {
+  const opts = DB.modules.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  v.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">➕ Add New Nursing PYQ Question</b>
+      <select id="nqCat">${opts}</select>
+      <input id="nqYr" placeholder="📅 Exam Year (e.g. 2025)" value="2025">
+      <textarea id="nqText" rows="3" placeholder="❓ Question Text..."></textarea>
+      <input id="nqA" placeholder="🔹 Option A">
+      <input id="nqB" placeholder="🔹 Option B">
+      <input id="nqC" placeholder="🔹 Option C">
+      <input id="nqD" placeholder="🔹 Option D">
+      <select id="nqCorr">
+        <option value="A">✅ Correct Option: A</option>
+        <option value="B">✅ Correct Option: B</option>
+        <option value="C">✅ Correct Option: C</option>
+        <option value="D">✅ Correct Option: D</option>
+      </select>
+      <input id="nqTrk" placeholder="💡 Memory Trick / Rationale..." value="💡 RATIONALE: ">
+      <button class="btn" style="background:#059669" onclick="saveNewPyq()">💾 Save Verified Question</button>
+    </div>`;
+}
+
+function saveNewPyq() {
+  const qTxt = document.getElementById('nqText').value.trim();
+  if (!qTxt) return alert('Please enter the question text!');
+  const newQ = {
+    id: Date.now(), category: document.getElementById('nqCat').value, question: qTxt,
+    opt_a: document.getElementById('nqA').value.trim(), opt_b: document.getElementById('nqB').value.trim(),
+    opt_c: document.getElementById('nqC').value.trim(), opt_d: document.getElementById('nqD').value.trim(),
+    correct_opt: document.getElementById('nqCorr').value, memory_trick: document.getElementById('nqTrk').value.trim(),
+    box_level: 1, wrong_count: 0, right_count: 0, exam_year: document.getElementById('nqYr').value.trim() || '2025',
+    next_review_date: todayStr, verified_key: 1
+  };
+  DB.questions.unshift(newQ);
+  saveLocal();
+  alert('✅ Question Saved Successfully!');
+  nav('dash');
+}
+
+// 12. CSV & JSON BACKUP MANAGER
+function renderBackup(v) {
+  v.innerHTML = `
+    <div class="card">
+      <b style="color:var(--gold)">💾 CSV Export & Database Backup</b>
+      <button class="btn" onclick="exportCSV()">📤 Export All Questions to CSV</button>
+      <button class="btn" style="background:#059669" onclick="exportJSON()">💾 Download Full JSON Backup</button>
+      <div style="margin-top:12px">
+        <b style="font-size:13px">📥 Restore from JSON Backup File:</b>
+        <input type="file" accept=".json" onchange="importJSON(this)">
+      </div>
+      <div id="resetBox" style="margin-top:18px;padding-top:12px;border-top:1px solid var(--brd)">
+        <button class="btn" style="background:#fee2e2;color:#dc2626;margin-top:0" onclick="showResetConfirm()">🧹 Factory Reset (Clear All Data)</button>
+      </div>
+    </div>`;
+}
+
+function exportCSV() {
+  const rows = [['category','question','opt_a','opt_b','opt_c','opt_d','correct_opt','memory_trick','exam_year','next_review_date','verified_key']];
+  DB.questions.forEach(q => {
+    rows.push([q.category, q.question, q.opt_a, q.opt_b, q.opt_c, q.opt_d, q.correct_opt, q.memory_trick, q.exam_year, q.next_review_date, q.verified_key]);
+  });
+  const csv = rows.map(r => r.map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(',')).join('\n');
+  downloadBlob(csv, 'Nursing_AP_Questions_Backup.csv', 'text/csv;charset=utf-8;');
+}
+
+function exportJSON() {
+  downloadBlob(JSON.stringify(DB, null, 2), 'Nursing_AP_Master_Backup.json', 'application/json');
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], {type: mime});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function importJSON(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (data.questions) { DB = data; DB.modules = INITIAL_DATA.modules; saveLocal(); alert('✅ Backup Restored!'); nav('dash'); }
+    } catch (e) { alert('Invalid JSON file'); }
+  };
+  r.readAsText(f);
+}
+
+render();
+</script>
+</body>
+</html>
